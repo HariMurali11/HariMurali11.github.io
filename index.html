@@ -6,10 +6,86 @@
 <title>Hari Murali</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--blue:#2f4fd0;--sun:#ffc845;--green:#16705a;--berry:#8e2a6b;--ink:#1d1a2b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.125rem/1.55 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--blue)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.blue{background:var(--blue);color:#fff}.sun{background:var(--sun)}.green{background:var(--green);color:#fff}.white{background:#fff}
+nav{display:flex;flex-wrap:wrap;gap:.5rem clamp(.8rem,3vw,1.75rem);padding:1.5rem 0;font-size:1rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:700;font-size:1.25rem}
+.hero{text-align:center;padding-bottom:4.5rem}
+h1{font-size:clamp(2.6rem,7vw,4.5rem);line-height:1.15;margin:3rem 0 2rem;font-weight:700}
+.scribble{position:relative;white-space:nowrap}
+.scribble svg{position:absolute;left:-4%;bottom:-.22em;width:108%;height:.36em;overflow:visible}
+.wave{display:inline-block;transform-origin:70% 80%;animation:wave 1.4s ease-in-out .3s 2}
+@keyframes wave{25%{transform:rotate(18deg)}75%{transform:rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none}html{scroll-behavior:auto}}
+section{padding:5rem 0}
+h2{display:inline;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.6;background:var(--berry);color:#fff;padding:.05em .35em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.head{margin-bottom:2.5rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about p{font-size:1.35rem;margin-bottom:1rem}
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.tiles a{display:block;text-decoration:none;font-weight:500}
+.tiles a:hover span{text-decoration:underline}
+.tiles svg{display:block;width:100%;height:auto;margin-bottom:.75rem;transition:transform .2s}
+.tiles a:hover svg{transform:rotate(-4deg)}
+.schedule{--label:13rem;margin-top:4rem}
+.line{display:grid;grid-template-columns:var(--label) 1fr;min-height:2.75rem}
+.line>b{font-weight:500;font-size:1rem;align-self:center;padding-right:.75rem}
+.track{position:relative;background:repeating-linear-gradient(90deg,#1d1a2b33 0 1px,transparent 1px calc(100%/7))}
+.bar{position:absolute;top:.6rem;height:1.55rem;left:calc(var(--s)/84*100%);width:calc(var(--w)/84*100%);background:var(--ink)}
+.line:nth-child(2) .bar{background:var(--berry)}.line:nth-child(3) .bar{background:var(--green)}
+.open .bar{background:repeating-linear-gradient(135deg,var(--blue) 0 4px,#fff 4px 8px);outline:2px solid var(--blue)}
+.today{position:absolute;top:0;bottom:0;left:calc(var(--now,47.4)/84*100%);border-left:3px solid var(--berry)}
+.years{display:grid;grid-template-columns:repeat(7,1fr);margin-left:var(--label);font-size:.9rem;padding-top:.4rem}
+.note{font-size:.9rem;margin-left:var(--label)}
+.items{display:grid;gap:2rem}
+.item{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem}
+.big{font-size:2.2rem;font-weight:700;line-height:1.1;color:var(--berry)}
+h3{font-size:1.2rem;line-height:1.35}
+.soft{opacity:.8;font-size:1rem}
+dl{display:grid;grid-template-columns:13rem 1fr;gap:.75rem 1.5rem}dt{font-weight:700}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;padding:3.5rem 0;align-items:start}
+.project p{margin-top:.8rem}
+figure{min-width:0}
+pre{font:.85rem/1.65 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;background:var(--ink);color:#fff;padding:1.25rem;overflow-x:auto}
+figcaption{font-size:.95rem;margin-top:.5rem}
+footer{background:var(--berry);color:#fff;padding:4.5rem 0}
+footer h2{background:none;padding:0;display:block;margin-bottom:1rem}
+.links{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.25rem;font-weight:700}
+.todo{text-decoration:underline dashed;text-underline-offset:.2em;text-decoration-thickness:2px}
+@media(max-width:48rem){.about,.item,.project,dl{grid-template-columns:minmax(0,1fr);gap:1rem}.tiles{grid-template-columns:1fr 1fr}.schedule{--label:0rem}.line{grid-template-columns:1fr}.track{height:2.75rem}dd{margin-bottom:.75rem}}
+.points{padding-left:1.1rem;margin-top:.4rem}.points li{margin-bottom:.35rem}.pubs{max-width:48rem}
+
+.me{--w:min(21rem,78vw);position:relative;width:var(--w);height:calc(var(--w)*1.14);margin:0 auto}
+.disc{position:absolute;left:0;bottom:0;width:var(--w);height:var(--w);border-radius:50%;background:var(--sun);box-shadow:14px 12px 0 var(--berry)}
+.cut{position:absolute;inset:0;overflow:hidden;border-radius:0 0 50% 50%/0 0 43.86% 43.86%}
+.cut img{position:absolute;left:-4%;bottom:0;width:108%;height:auto;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.me:hover .cut img{transform:rotate(-4deg) scale(1.03)}
+.hand{position:absolute;font:700 1.9rem/1 Caveat,"Comic Sans MS",cursive;white-space:nowrap}
+.hand svg{display:block;width:5.6rem;fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.left{right:calc(100% + .5rem);top:18%;transform:rotate(-7deg)}.left svg{margin:.4rem 0 0 auto}
+.right{left:calc(100% + .5rem);bottom:8%;transform:rotate(5deg)}.right svg{margin-bottom:.4rem}
+.star{position:absolute;width:2.6rem;fill:#fff}
+.s1{right:-.5rem;top:12%}.s2{left:-1.4rem;bottom:14%;width:1.7rem;fill:var(--sun)}
+@media(max-width:48rem){.me{height:auto;padding-top:calc(var(--w)*1.14)}.disc{bottom:auto;top:calc(var(--w)*.14)}.cut{height:calc(var(--w)*1.14);bottom:auto}.s2{bottom:auto;top:calc(var(--w)*.95)}.hand{position:static;margin-top:1.5rem;font-size:1.8rem}.hand svg{display:none}}
+@media(prefers-reduced-motion:reduce){.cut img{transition:none}}
+@media(max-width:30rem){nav{font-size:.875rem;gap:.5rem .7rem}nav a:first-child{font-size:1.05rem}}
+
+.hero{padding-bottom:2.5rem}.hero nav{padding:1.25rem 0}
+.hero h1{margin:1.25rem 0 1rem}
+.hero .me{--w:min(17rem,68vw)}
+</style>
 </head>
 <body>
-<header class="blue"><div class="wrap hero"><nav aria-label="Main"><a href="index.html">Hari</a><a href="portfolio.html">Projects</a><a href="Hari_Murali_Resume.pdf">Résumé</a><a href="mailto:muralihi@mail.uc.edu">Email</a><a href="https://www.linkedin.com/in/hari-murali-0027492a1">LinkedIn</a><a href="https://github.com/HariMurali11">GitHub</a></nav><h1>Hi! <span class="wave" aria-hidden="true">👋</span> I’m <span class="scribble">Hari<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C60 4 130 3 197 7M14 14c50-5 110-6 165-3M50 18c30-3 60-3 92-2" fill="none" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg></span></h1><div class="me"><p class="hand left">hey, that’s me!<svg viewBox="0 0 90 50" aria-hidden="true"><path d="M6 6C20 40 50 46 82 32M82 32l-15-2M82 32l-8 13"/></svg></p><div class="disc"></div><div class="cut"><img src="photo.png" alt="Hari Murali smiling in a grey suit and blue tie" width="691" height="718"></div><svg class="star s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/></svg><svg class="star s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/></svg><p class="hand right"><svg viewBox="0 0 90 50" aria-hidden="true"><path d="M84 44C72 12 42 4 8 16M8 16l15 3M8 16l9-12"/></svg>free to intern<br>summer 2027</p></div></div></header>
+<header class="blue"><div class="wrap hero"><nav aria-label="Main"><a href="index.html">Hari</a><a href="portfolio.html">Projects</a><a href="Hari_Murali_Resume.pdf">Résumé</a><a href="mailto:muralihi@mail.uc.edu">Email</a><a href="https://www.linkedin.com/in/hari-murali-0027492a1">LinkedIn</a><a href="https://github.com/HariMurali11">GitHub</a></nav><h1>Hi! <span class="wave" aria-hidden="true">👋</span> I’m <span class="scribble">Hari<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C60 4 130 3 197 7M14 14c50-5 110-6 165-3M50 18c30-3 60-3 92-2" fill="none" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg></span></h1><div class="me"><p class="hand left">hey, that’s me!<svg viewBox="0 0 90 50" width="90" height="50" aria-hidden="true"><path d="M6 6C20 40 50 46 82 32M82 32l-15-2M82 32l-8 13"/></svg></p><div class="disc"></div><div class="cut"><img src="photo.png" alt="Hari Murali smiling in a grey suit and blue tie" width="691" height="718"></div><svg class="star s1" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/></svg><svg class="star s2" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/></svg><p class="hand right"><svg viewBox="0 0 90 50" width="90" height="50" aria-hidden="true"><path d="M84 44C72 12 42 4 8 16M8 16l15 3M8 16l9-12"/></svg>free to intern<br>summer 2027</p></div></div></header>
 <main><section class="sun"><div class="wrap"><div class="about"><div><h2>Who is Hari? 🤔</h2></div><div><p>I study biomedical engineering at the University of Cincinnati, with minors in business administration and computer science.</p><p>I’ve debugged quality software at J&amp;J MedTech, tracked down material losses at P&amp;G and rebalanced a dishwasher line at GE Appliances.</p></div></div><div class="schedule" role="img" aria-label="Timeline: degree through May 2028, GE Appliances in 2024, Procter and Gamble in 2025, Johnson and Johnson in 2026, open summer 2027"><div class="line "><b>BS, University of Cincinnati</b><div class="track"><span class="bar" style="--s:7;--w:58"></span><span class="today"></span></div></div><div class="line "><b>GE Appliances co-op</b><div class="track"><span class="bar" style="--s:19;--w:5"></span><span class="today"></span></div></div><div class="line "><b>P&amp;G internship</b><div class="track"><span class="bar" style="--s:28;--w:4"></span><span class="today"></span></div></div><div class="line "><b>J&amp;J MedTech co-op</b><div class="track"><span class="bar" style="--s:40;--w:8"></span><span class="today"></span></div></div><div class="line open"><b>Open for summer 2027</b><div class="track"><span class="bar" style="--s:52;--w:4"></span><span class="today"></span></div></div><div class="years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span><span>2029</span></div><p class="note">The purple line marks today.</p></div>
 <script>var d=new Date();document.querySelector('.schedule').style.setProperty('--now',Math.min(84,Math.max(0,(d.getFullYear()-2023)*12+d.getMonth()+d.getDate()/31)))</script></div></section>
 <section class="green"><div class="wrap"><div class="head"><h2>I build tools 🛠️ and test that they work</h2></div><ul class="tiles"><li><a href="portfolio.html#framepick"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#ffc845"/><rect x="72" y="42" width="76" height="66" fill="#8e2a6b" transform="rotate(8 110 75)"/><rect x="30" y="34" width="86" height="60" rx="4" fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/><path d="M42 34v60M104 34v60M30 49h12M30 64h12M30 79h12M104 49h12M104 64h12M104 79h12" stroke="#1d1a2b" stroke-width="4"/><circle cx="92" cy="72" r="22" fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/><path d="M108 88l22 20" stroke="#1d1a2b" stroke-width="9" stroke-linecap="round"/><path d="M83 72l7 7 13-14" fill="none" stroke="#16705a" stroke-width="5"/></svg><span>FramePick</span></a></li><li><a href="portfolio.html#retrystorm"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#8e2a6b"/><rect x="72" y="42" width="76" height="66" fill="#ffc845" transform="rotate(8 110 75)"/><circle cx="80" cy="62" r="42" fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/><path d="M60 62a20 20 0 1 1 7 15" fill="none" stroke="#1d1a2b" stroke-width="7"/><path d="M50 63l11 16 13-13z" fill="#1d1a2b"/></svg><span>retrystorm</span></a></li><li><a href="portfolio.html#hashsearch"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#ffc845"/><rect x="72" y="42" width="76" height="66" fill="#2f4fd0" transform="rotate(8 110 75)"/><rect x="34" y="26" width="70" height="56" fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/><rect x="58" y="44" width="70" height="56" fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/><path d="M64 92l20-24 14 15 10-9 14 18z" fill="#16705a"/><circle cx="108" cy="59" r="7" fill="#ffc845"/></svg><span>hashsearch</span></a></li><li><a href="portfolio.html#canary-check"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#2f4fd0"/><rect x="72" y="42" width="76" height="66" fill="#8e2a6b" transform="rotate(8 110 75)"/><path d="M45 82c0-28 20-46 44-46 10 0 17 8 17 18l18 6-19 7c-3 20-18 31-36 31-14 0-24-6-24-16z" fill="#ffc845" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/><circle cx="92" cy="54" r="4" fill="#1d1a2b"/><path d="M62 72c8 12 22 12 30 2" fill="none" stroke="#1d1a2b" stroke-width="4"/><path d="M66 98v14M82 96v16" stroke="#1d1a2b" stroke-width="4"/></svg><span>canary-check</span></a></li></ul></div></section>
