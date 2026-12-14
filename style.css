@@ -68,3 +68,4 @@ footer h2{background:none;padding:0;display:block;margin-bottom:1rem}
 .s1{right:-.5rem;top:12%}.s2{left:-1.4rem;bottom:14%;width:1.7rem;fill:var(--sun)}
 @media(max-width:48rem){.me{height:auto;padding-top:calc(var(--w)*1.14)}.disc{bottom:auto;top:calc(var(--w)*.14)}.cut{height:calc(var(--w)*1.14);bottom:auto}.s2{bottom:auto;top:calc(var(--w)*.95)}.hand{position:static;margin-top:1.5rem;font-size:1.8rem}.hand svg{display:none}}
 @media(prefers-reduced-motion:reduce){.cut img{transition:none}}
+@media(max-width:30rem){nav{font-size:.875rem;gap:.5rem .7rem}nav a:first-child{font-size:1.05rem}}
