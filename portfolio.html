@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects by Hari Murali</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="blue"><div class="wrap hero"><nav aria-label="Main"><a href="index.html">Hari</a><a href="portfolio.html">Projects</a><a href="mailto:muralihi@mail.uc.edu">Email</a><a href="https://www.linkedin.com/in/hari-murali-0027492a1">LinkedIn</a><a href="https://github.com/HariMurali11">GitHub</a></nav><h1>Things I’ve been <span class="scribble">building<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C60 4 130 3 197 7M14 14c50-5 110-6 165-3M50 18c30-3 60-3 92-2" fill="none" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg></span></h1></div></header>
+<main><div class="white" id="framepick"><div class="wrap"><article class="project"><div><h3>FramePick</h3><p>Goes through manufacturing video and saves sharp frames that match what you ask for. The usual Laplacian focus score is fooled by camera noise, so I measured four scores and changed the default.</p><p class="soft">Built with Python and OpenCV.</p><p><a href="https://github.com/HariMurali11/framepick">Read the FramePick code</a></p></div>
+<figure><pre>picked a sharp frame, noisy clips
+
+plain Laplacian      48%
+smoothed Laplacian   92%
+Tenengrad            92%
+Brenner              85%</pre><figcaption>Synthetic blur and noise added to sample photos.</figcaption></figure></article></div></div>
+<div class="sun" id="retrystorm"><div class="wrap"><article class="project"><div><h3>retrystorm</h3><p>Shows how retries can keep a service down after a short slowdown has ended, and which policies let it recover.</p><p class="soft">Built with Python.</p><p><a href="https://github.com/HariMurali11/retrystorm">Read the retrystorm code</a></p></div>
+<figure><pre>70% load    success   recovers
+no retries      81%   14 s
+naive retries   25%   never
+backoff         25%   never
+10% budget      74%   21 s
+breaker         80%   15 s</pre><figcaption>Simulated, median of 5 runs.</figcaption></figure></article></div></div>
+<div class="white" id="hashsearch"><div class="wrap"><article class="project"><div><h3>hashsearch</h3><p>Finds near-duplicate images, and measures when a clever search index really is faster than checking every image.</p><p class="soft">Built with Python, NumPy and OpenCV.</p><p><a href="https://github.com/HariMurali11/hashsearch">Read the hashsearch code</a></p></div>
+<figure><pre>1M codes, ms per search
+
+radius   scan   index
+     3   1.01   0.023
+     7   1.01   0.51
+    11   1.08   4.9
+    15   1.14  22</pre><figcaption>Random codes. Times depend on the machine.</figcaption></figure></article></div></div>
+<div class="sun" id="canary-check"><div class="wrap"><article class="project"><div><h3>canary-check</h3><p>Says whether a new release is worse than the current one, and includes a second test that stays honest even if you check it over and over.</p><p class="soft">Built with Python and SciPy.</p><p><a href="https://github.com/HariMurali11/canary-check">Read the canary-check code</a></p></div>
+<figure><pre>latency_ms  fail  change +18.9%
+throughput  pass  change -0.4%
+HOLD</pre><figcaption>Output for the example data in the repository.</figcaption></figure></article></div></div>
+</main>
+<footer id="contact"><div class="wrap"><h2>I’m free May to August 2027 📅</h2><p>I’m looking for an internship in manufacturing, operations or software. Email is the easiest way to reach me.</p><p class="links"><a href="mailto:muralihi@mail.uc.edu">Email me</a><a href="https://www.linkedin.com/in/hari-murali-0027492a1">LinkedIn</a><a href="https://github.com/HariMurali11">GitHub</a></p></div></footer>
+</body>
+</html>
